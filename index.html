@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BLV Building Tool — Manual (DE / EN / FR / ES / PT)</title>
+<style>
+  :root {
+    --bg: #0f131a; --surface: #171d27; --surface2: #1f2735; --border: #2c374b;
+    --text: #e8edf5; --muted: #9aa7bd; --gold: #f5cc66; --cyan: #4cd4f0;
+    --green: #58d68d; --orange: #f09454; --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top right, #1b2435 0%, var(--bg) 55%);
+    color: var(--text); line-height: 1.6; padding-bottom: 64px;
+  }
+  header {
+    background: linear-gradient(135deg, #161d2b 0%, #1d2638 60%, #241f31 100%);
+    border-bottom: 1px solid var(--border); padding: 28px 24px 20px;
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+  }
+  .header-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand h1 { font-size: 1.65rem; letter-spacing: 0.3px; color: var(--gold); }
+  .brand p { color: var(--muted); font-size: 0.92rem; margin-top: 3px; }
+  .lang-switch { display: flex; gap: 5px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .lang-btn { background: transparent; border: none; color: var(--muted); padding: 6px 12px; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 0.84rem; transition: 0.15s; }
+  .lang-btn.active { background: var(--gold); color: #11151d; }
+  nav { max-width: 1120px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 7px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.83rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); transition: 0.15s; }
+  nav a:hover { color: var(--text); border-color: var(--cyan); }
+  main { max-width: 1120px; margin: 26px auto 0; padding: 0 24px; display: grid; gap: 22px; }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 26px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); }
+  h2 { font-size: 1.28rem; color: var(--gold); margin-bottom: 12px; }
+  h3 { font-size: 1.02rem; color: var(--cyan); margin: 14px 0 8px; }
+  p { margin-bottom: 10px; color: #d6deeb; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 10px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 12px; }
+  .card { background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; padding: 15px 17px; }
+  .card strong { color: #fff; display: block; margin-bottom: 5px; font-size: 0.96rem; }
+  .shot-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; transition: 0.15s; }
+  .shot-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .shot-card img { width: 100%; height: auto; display: block; }
+  .shot-cap { padding: 9px 13px; font-size: 0.85rem; color: var(--muted); }
+  .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; text-transform: uppercase; }
+  .b-green { background: rgba(88,214,141,0.16); color: var(--green); border: 1px solid rgba(88,214,141,0.35); }
+  .b-cyan  { background: rgba(76,212,240,0.15); color: var(--cyan);  border: 1px solid rgba(76,212,240,0.35); }
+  .b-gold  { background: rgba(245,204,102,0.15); color: var(--gold); border: 1px solid rgba(245,204,102,0.35); }
+  .b-orange{ background: rgba(240,148,84,0.16); color: var(--orange);border: 1px solid rgba(240,148,84,0.35); }
+  .b-purple{ background: rgba(167,139,250,0.16);color: var(--purple);border: 1px solid rgba(167,139,250,0.35); }
+  code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; background: #0d1118; border: 1px solid #303c52; padding: 2px 7px; border-radius: 6px; color: var(--gold); }
+  pre { background: #0b0f16; border: 1px solid var(--border); border-radius: 9px; padding: 13px 15px; overflow-x: auto; font-size: 0.83rem; color: #d6e4ff; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.91rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--cyan); background: rgba(255,255,255,0.02); }
+  ul, ol { padding-left: 20px; margin-top: 6px; }
+  li { margin-bottom: 6px; color: #d6deeb; }
+  .callout { background: linear-gradient(90deg, rgba(76,212,240,0.10), rgba(167,139,250,0.06)); border-left: 4px solid var(--cyan); padding: 14px 16px; border-radius: 8px; margin-top: 12px; }
+  .callout-ai { background: linear-gradient(90deg, rgba(245,204,102,0.10), rgba(240,148,84,0.06)); border-left: 4px solid var(--gold); padding: 15px 17px; border-radius: 8px; margin-top: 10px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>BLV Building Tool</h1>
+      <p data-i18n="subtitle"></p>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" id="btn-pt" onclick="setLang('pt')">PT</button>
+    </div>
+  </div>
+  <nav>
+    <a href="#gallery" data-i18n="nav_gal"></a>
+    <a href="#kit" data-i18n="nav_kit"></a>
+    <a href="#quickstart" data-i18n="nav_qs"></a>
+    <a href="#menu" data-i18n="nav_menu"></a>
+    <a href="#snapping" data-i18n="nav_snap"></a>
+    <a href="#hotkeys" data-i18n="nav_keys"></a>
+    <a href="#custom" data-i18n="nav_cust"></a>
+    <a href="#factions" data-i18n="nav_fac"></a>
+    <a href="#customize" data-i18n="nav_rem"></a>
+    <a href="#export" data-i18n="nav_exp"></a>
+    <a href="#ai" data-i18n="nav_ai"></a>
+  </nav>
+</header>
+
+<main>
+  <section id="gallery">
+    <h2 data-i18n="gal_h"></h2>
+    <p data-i18n="gal_p"></p>
+    <div class="gallery">
+      <div class="shot-card"><img src="Screenshots/01_Hero_Overview.png" alt="Hero Overview" /><div class="shot-cap" data-i18n="s1"></div></div>
+      <div class="shot-card"><img src="Screenshots/02_Fachwerk_House.png" alt="Half-Timber House" /><div class="shot-cap" data-i18n="s2"></div></div>
+      <div class="shot-card"><img src="Screenshots/03_RoundTower_Fortress.png" alt="Round Towers & Gatehouse" /><div class="shot-cap" data-i18n="s3"></div></div>
+      <div class="shot-card"><img src="Screenshots/04_Wood_And_PureStone.png" alt="Wood Outpost" /><div class="shot-cap" data-i18n="s4"></div></div>
+      <div class="shot-card"><img src="Screenshots/05_Mini_Citadel.png" alt="Mini Citadel" /><div class="shot-cap" data-i18n="s5"></div></div>
+      <div class="shot-card"><img src="Screenshots/06_Massive_Stone_Keep.png" alt="Massive Stone Keep" /><div class="shot-cap" data-i18n="s6"></div></div>
+      <div class="shot-card"><img src="Screenshots/07_Stone_Wood_Castle.png" alt="Stone &amp; Wood Castle" /><div class="shot-cap" data-i18n="s7"></div></div>
+    </div>
+  </section>
+
+  <section id="kit">
+    <h2 data-i18n="kit_h"></h2>
+    <p data-i18n="kit_p"></p>
+    <div class="grid-2">
+      <div class="card"><span class="badge b-gold">1</span><strong data-i18n="k1_t"></strong><p data-i18n="k1_p"></p></div>
+      <div class="card"><span class="badge b-cyan">2</span><strong data-i18n="k2_t"></strong><p data-i18n="k2_p"></p></div>
+      <div class="card"><span class="badge b-orange">3</span><strong data-i18n="k3_t"></strong><p data-i18n="k3_p"></p></div>
+      <div class="card"><span class="badge b-green">4</span><strong data-i18n="k4_t"></strong><p data-i18n="k4_p"></p></div>
+      <div class="card"><span class="badge b-orange">5 &amp; 6</span><strong data-i18n="k5_t"></strong><p data-i18n="k5_p"></p></div>
+      <div class="card"><span class="badge b-purple">7 &amp; 8</span><strong data-i18n="k6_t"></strong><p data-i18n="k6_p"></p></div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <h2 data-i18n="qs_h"></h2>
+    <p data-i18n="qs_p"></p>
+    <p><code>Tools → BLV Building Tool → Open Building Editor</code></p>
+    <ol>
+      <li data-i18n="qs_1"></li>
+      <li data-i18n="qs_2"></li>
+      <li data-i18n="qs_3"></li>
+      <li data-i18n="qs_4"></li>
+      <li data-i18n="qs_5"></li>
+    </ol>
+  </section>
+
+  <section id="menu">
+    <h2 data-i18n="m_h"></h2>
+    <div class="grid-2">
+      <div class="card"><span class="badge b-green">[1]</span><strong data-i18n="m1_t"></strong><p data-i18n="m1_p"></p></div>
+      <div class="card"><span class="badge b-gold">[2]</span><strong data-i18n="m2_t"></strong><p data-i18n="m2_p"></p></div>
+      <div class="card"><span class="badge b-cyan">[3]</span><strong data-i18n="m3_t"></strong><p data-i18n="m3_p"></p></div>
+      <div class="card"><span class="badge b-orange">[4]</span><strong data-i18n="m4_t"></strong><p data-i18n="m4_p"></p></div>
+      <div class="card"><span class="badge b-purple">[5]</span><strong data-i18n="m5_t"></strong><p data-i18n="m5_p"></p></div>
+    </div>
+  </section>
+
+  <section id="snapping">
+    <h2 data-i18n="sn_h"></h2>
+    <div class="grid-3">
+      <div class="card"><span class="badge b-gold">Magnet</span><strong data-i18n="sn1_t"></strong><p data-i18n="sn1_p"></p></div>
+      <div class="card"><span class="badge b-cyan">Surface</span><strong data-i18n="sn2_t"></strong><p data-i18n="sn2_p"></p></div>
+      <div class="card"><span class="badge b-purple">Auto</span><strong data-i18n="sn3_t"></strong><p data-i18n="sn3_p"></p></div>
+    </div>
+  </section>
+
+  <section id="hotkeys">
+    <h2 data-i18n="hk_h"></h2>
+    <div class="callout"><p data-i18n="hk_note"></p></div>
+    <table>
+      <thead><tr><th data-i18n="hk_th1"></th><th data-i18n="hk_th2"></th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Left Click</kbd></td><td data-i18n="hk_1"></td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>Left Click</kbd></td><td data-i18n="hk_2"></td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>Mouse Wheel</kbd></td><td data-i18n="hk_3"></td></tr>
+        <tr><td><kbd>R</kbd></td><td data-i18n="hk_4"></td></tr>
+        <tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td data-i18n="hk_5"></td></tr>
+        <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd></td><td data-i18n="hk_6"></td></tr>
+        <tr><td><kbd>M</kbd> / <kbd>B</kbd></td><td data-i18n="hk_7"></td></tr>
+        <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td data-i18n="hk_8"></td></tr>
+        <tr><td><kbd>I</kbd> / <kbd>Middle Click</kbd></td><td data-i18n="hk_9"></td></tr>
+        <tr><td><kbd>Right Click</kbd> (short)</td><td data-i18n="hk_10"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="custom">
+    <h2 data-i18n="cu_h"></h2>
+    <p data-i18n="cu_p"></p>
+    <ol>
+      <li data-i18n="cu_1"></li>
+      <li data-i18n="cu_2"></li>
+      <li data-i18n="cu_3"></li>
+      <li data-i18n="cu_4"></li>
+      <li data-i18n="cu_5"></li>
+    </ol>
+  </section>
+
+  <section id="factions">
+    <h2 data-i18n="fa_h"></h2>
+    <p data-i18n="fa_p"></p>
+    <ul>
+      <li data-i18n="fa_1"></li>
+      <li data-i18n="fa_2"></li>
+      <li data-i18n="fa_3"></li>
+      <li data-i18n="fa_4"></li>
+    </ul>
+<pre>// GridBuildingEditorWindow.cs -> ApplyFactionTint(GameObject go, FactionPreset fac)
+// Assign any custom Material or URP Shader Graph directly in the UI via ✎ (no code needed),
+// or extend ApplyFactionTint() in C# for procedural shader properties.</pre>
+  </section>
+
+  <section id="customize">
+    <h2 data-i18n="rm_h"></h2>
+    <ul>
+      <li data-i18n="rm_1"></li>
+      <li data-i18n="rm_2"></li>
+      <li data-i18n="rm_3"></li>
+      <li data-i18n="rm_4"></li>
+      <li data-i18n="rm_5"></li>
+    </ul>
+  </section>
+
+  <section id="export">
+    <h2 data-i18n="ex_h"></h2>
+    <p data-i18n="ex_p"></p>
+    <p><code>Tools → BLV Building Tool → Audit &amp; Export Asset Store Package (.unitypackage)</code></p>
+  </section>
+
+  <section id="ai">
+    <h2 data-i18n="ai_h"></h2>
+    <div class="callout-ai" data-i18n="ai_box"></div>
+    <div class="callout" style="margin-top:12px;" data-i18n="disc_box"></div>
+  </section>
+</main>
+
+<footer>BLV Building Tool by BlankLordVader (BLV) • Unity 6 (URP) • Offline Self-Contained Manual</footer>
+
+<script>
+const I18N = {
+  de: {
+    subtitle: "Modularer Scene-View Grid-Builder & Fantasy Starter-Kit by BlankLordVader (BLV) • Unity 6 (URP)",
+    nav_gal:"Galerie", nav_kit:"Starter-Kit", nav_qs:"1. Schnellstart", nav_menu:"2. Bau-Modi", nav_snap:"3. Snapping & Auto", nav_keys:"4. Kürzel", nav_cust:"5. Eigene Assets", nav_fac:"6. Fraktionen & Shader", nav_rem:"7. Menü & Mesh-Bake", nav_exp:"8. Export", nav_ai:"9. KI & Disclaimer",
+    gal_h:"Showcase-Galerie (100 % gebaut mit dem Starter-Kit)",
+    gal_p:"Alle 7 Gebäude wurden vollständig aus den enthaltenen Standard-Bauteilen in Demo/AssetStore_Showcase.unity erstellt (1920×1080 URP Renders).",
+    s1:"Gesamt-Übersicht aller 7 Demo-Gebäude in Demo/AssetStore_Showcase.unity",
+    s2:"2-stöckiges Fachwerk-Dorfhaus mit 3D-Ziegeldach, Butzenglas-Fenstern & Wandfackeln",
+    s3:"Nahtlose 45°-Rundtürme + Stein-Pur-Torhaus mit Zinnen & Steinbalken-Tor",
+    s4:"Holz-Wachhaus mit Schiefer-Pyramide, Dorfzaun & handgezeichneter Dielen-Treppe",
+    s5:"Mini-Zitadelle: 2-stöckiger Stein-Pur-Bergfried mit Zinnenterrasse & Zwillings-Rundtürmen",
+    s6:"Massive Bruchstein-Burg (balkenlos) mit klassischem Burgtor, Fackeln & Zinnen-Wehrgang",
+    s7:"Stein-Holz-Kastell mit Eichenbalken-Tor, Zinnen & angedocktem Holz-Stein-Rundturm",
+    kit_h:"Enthaltene Standard-Bauteile (8 Kategorien, 220+ Prefabs mit MeshCollider)",
+    kit_p:"Jedes Bauteil besitzt einen eigenen MeshCollider, handgezeichnete Texturen, entkoppelte Materialien und eine klare 3D-Studio-Vorschau im Editor:",
+    k1_t:"Fachwerk", k1_p:"2m/4m/2×4m/1×4m Wände, Kreuzfachwerk, Holzrahmen-Fenster mit Glas, Türwand, Halbwand, Giebel, Dielen-Treppen, Böden (inkl. 1×1, 1×2, 1×4 & 45°-Schrägen), Erker & Dachgaube.",
+    k2_t:"Stein (Holz-Rahmen, Stein Pur & Bruchstein)", k2_p:"Steinwände mit Holzbalken, Stein-Pur-Wände (Monolith-Rahmen), balkenlose Bruchstein-Wände, Eisen-Fenster, Fundamente, 1-Stück-Steinböden & Füller, Treppen, Säulen, Zinnen, Arkaden, Brückenbögen & Steinerker.",
+    k3_t:"Sandstein (Komplett-Set, 36 Teile)", k3_p:"Sandsteinwände mit Rahmen & balkenlos Pur, Fenster, Fundamente, Böden & Schrägen, Treppen, Säulen, Zinnen, Arkaden, Brückenbogen, Erker, Sandstein-Tor & komplette 45°-Sandstein-Rundtürme.",
+    k4_t:"Holz", k4_p:"Holzwände (2m/4m/2×4m/1×4m), Holzfenster, Türwand, Halbwand, Holzböden & Füller/Schrägen, Eichenbalken, Holzsäulen, Vordach-Pfosten, Geländer, Dorfzaun, defekter Zaun, Palisade & Zauntor.",
+    k5_t:"Ziegel-Dach & Schiefer-Dach (3D-Schindeln)", k5_p:"Jeweils komplette 2m- & 4m-Sets: Dachschräge, Außen-/Innenecke, Flachdach, Pyramide, First & Halbwalm in Terrakotta-Ziegel und dunklem Schiefer.",
+    k6_t:"Turm 45° & Details", k6_p:"Nahtlose 45°/90°-Rundtürme in Holz- und Stein-Ausführung (Wand, Fenster, Tor, Zinnen, Boden, Dach) + 360°-Kegeldächer (Ziegel & Schiefer), Holztüren, Bogen-Tür, Burgtor 4m (klassisch, Steinbalken & Holzbalken) & Wandfackel.",
+    qs_h:"1. Schnellstart & Bau-Container",
+    qs_p:"Das BLV Building Tool lädt sich beim Öffnen deines Unity-Projekts automatisch. Manuell öffnen:",
+    qs_1:"Bau-Container erstellen & verbinden (wichtig!): Klicke unten auf 'Neuer Container' (oder ziehe ein bestehendes Gebäude-GameObject aus der Hierarchy in das Feld 'Bau-Container'). Alle platzierten Teile landen geordnet darin — Magnet-Snapping, Auto-Zinnen, Auto-Dach & Prefab-Export nutzen diesen Container.",
+    qs_2:"Prüfe, dass '● Bauen AKTIV' eingeschaltet ist und wechsle ggf. oben rechts deine Sprache (DE/EN/FR/ES/PT).",
+    qs_3:"Wähle einen Baustil-Tab (Fachwerk, Stein, Holz, Ziegel-Dach, Schiefer-Dach, Turm 45°, Details oder eigene ★-Tabs) und klicke auf eine 3D-Vorschau-Karte.",
+    qs_4:"Baue direkt in der Scene View mit grünem Live-Ghost, Snapping und vollem Strg+Z-Undo.",
+    qs_5:"Speichere dein fertiges Gebäude per 'Als Prefab speichern' direkt in Assets/Saved_GridBuildings/.",
+    m_h:"2. Die 5 Bau-Modi",
+    m1_t:"Einzeln platzieren", m1_p:"Linksklick setzt ein Bauteil am grünen Ghost — mit aktivem Snapping bündig an Wänden, Böden oder Fundamenten.",
+    m2_t:"Wand ziehen (45° & 90°)", m2_p:"Linksklick gedrückt halten & ziehen: erzeugt gerade oder 45°-diagonale Wände, Zäune oder Zinnen in 1 Undo-Schritt (auch mit eigenen Assets!).",
+    m3_t:"Fläche ziehen", m3_p:"Rechteck aufziehen füllt Böden & Fundamente. Inkl. 1×1, 1×2, 1×4 Füller, 45°-Schrägböden & eigene Custom-Böden.",
+    m4_t:"Tür / Teil tauschen", m4_p:"Klick auf eine bestehende Wand ersetzt sie exakt an derselben Position & Rotation durch das gewählte Teil (auch eigene Assets!).",
+    m5_t:"Auswählen & Bearbeiten (Ghost AUS)", m5_p:"Blendet den grünen Ghost aus und verhindert versehentliches Platzieren. Normale Unity-Selektion & Gizmos aktiv + blauer Hover-Rahmen für Rechtsklick-Kontextmenü & Pipette!",
+    sn_h:"3. Intelligentes Snapping & 1-Klick-Automatik",
+    sn1_t:"Wände, Ecken & Türme", sn1_p:"Rastet magnetisch an 90°-/45°-Wandenden und Turm-Mittelpunkten ein (gelber Ring). Optional schließt '◿ 45°-Eck' schräge Stöße mit einer Eck-Säule.",
+    sn2_t:"Wand- & Boden-Snapping", sn2_p:"Wand-Teile (Fackeln, WallSurface) kleben bündig außen an Wänden; Boden-Props (FloorSurface) rasten exakt auf Böden, Fundamenten, 1.OG & Terrain ein.",
+    sn3_t:"Auto-Zinnen, Auto-Dach & Türme", sn3_p:"Mit 'Ziel: Nur Auswahl' setzen '+ Auto-Zinnen' und '+ Auto-Dach' (dynamisches Giebeldach mit First & Giebeln oder 360°-Turm-Kegeldach) gezielt nur auf markierte Wände.",
+    hk_h:"4. Tastenkürzel & Umschalter (Building vs. Unity)",
+    hk_note:"Über '⌨ Kürzel: Building ↔ Unity' bestimmst du jederzeit, ob die Tasten den Building-Editor oder Unitys Standard-Tools (W/E/R/Q) steuern. Rechtsklick-Kameraflug wird nie blockiert.",
+    hk_th1:"Taste", hk_th2:"Funktion (Building-Kürzel aktiv)",
+    hk_1:"Bauteil setzen / Linie oder Fläche ziehen / Wand tauschen",
+    hk_2:"Bauteil unter dem Mauszeiger löschen (mit Undo)",
+    hk_3:"Bauhöhe live um ±0,5 m verschieben (grüner Ghost bleibt sichtbar!)",
+    hk_4:"Um 90° drehen (oder 45° bei Turm-Segmenten)",
+    hk_5:"Fein drehen um -45° / +45°",
+    hk_6:"Modus wechseln: Einzeln / Wand / Fläche / Tauschen / Auswählen",
+    hk_7:"Magnet-Snapping AN/AUS | Bauen pausieren/fortsetzen",
+    hk_8:"Etage um ±4,0 m wechseln",
+    hk_9:"Pipette: Bauteil unter dem Mauszeiger inkl. Rotation & Etage als Pinsel aufnehmen",
+    hk_10:"Kontextmenü direkt am Objekt: Ersetzen (alle Kategorien), Pipette, Fraktion, Drehen, Duplizieren (+4m), Inspector öffnen, Löschen",
+    cu_h:"5. Eigene Kategorien & Assets hinzufügen (Drag & Drop)",
+    cu_p:"Nutze das Tool mit beliebigen eigenen 3D-Assets (Tische, Stühle, Bäume, Dungeons, Sci-Fi) — ohne Code:",
+    cu_1:"Klappe '★ Eigene Kategorien & Assets (Drag & Drop)' im Editor auf.",
+    cu_2:"Kategorienamen eingeben (z. B. 'Tische'), Snap-Modus wählen (FloorSurface, WallSurface oder GridOnly) und '+ Kategorie' klicken.",
+    cu_3:"Beliebig viele Prefabs oder FBX-Modelle aus dem Project-Fenster in die Drop-Zone ziehen — sofort mit 3D-Vorschau bereit!",
+    cu_4:"Eigene Tabs sind voll bearbeitbar (Tab umbenennen, ◀/▶ verschieben, Assets per '✎ Namen bearbeiten' umbenennen/sortieren) und funktionieren in allen 4 Modi (Einzeln, Wand, Fläche, Tauschen) inkl. Live-Suche (🔍) & Variation-Pinsel (🎲).",
+    cu_5:"Gespeichert im ScriptableObject 'GridBuildingLibraryAsset' (Create → BLV Building Tool → Custom Asset Library für beliebig viele eigene Bibliotheken).",
+    fa_h:"6. Dynamische Fraktionen, Einfärbungen & Custom-Shader",
+    fa_p:"Über '🎨 Fraktion & Einfärbung' färbst du neue oder markierte Bauteile zerstörungsfrei ein (6 Demo-Fraktionen enthalten):",
+    fa_1:"Zerstörungsfrei: ApplyFactionTint() erzeugt eigene Material-Klone unter Materials/Factions/<Mat>_<Fraktion>.mat — Originale bleiben unberührt.",
+    fa_2:"Akzent-Schutz: Schmiedeeisen (Iron), Glas (Glass), Flammen (Flame) & Kristalle (Rune) werden automatisch ausgenommen.",
+    fa_3:"Ohne Code anpassbar (✎): Klicke im Fraktions-Bereich auf '✎', um Fraktionen umzubenennen, Farben live zu ändern, ein eigenes Custom-Material/Shader per Drag & Drop zuzuweisen oder per '+ Neue Fraktion' beliebig viele eigene Fraktionen anzulegen.",
+    fa_4:"Demo-Reset: Stellt jederzeit die 6 Standard-Demo-Fraktionen (Neutral, Blue, Elf, Red, Dark, Orc) wieder her.",
+    rm_h:"7. Menü anpassen, Teile entfernen & 1-Klick Mesh-Bake",
+    rm_1:"Menüpunkte ausblenden (⚙ oben rechts): Blende optionale Module (Bau-Modi, Generatoren, Auto-Zinnen, Auto-Dach, Turm-Helfer, 45°-Eck, Fraktion, Variation-Pinsel, Container-Footer) einzeln ein oder aus.",
+    rm_2:"Einzelne Standard-Teile oder alle Standard-Tabs ausblenden: Nutze '✎ Standard-Teile bearbeiten' (× pro Karte) oder 'Standard-Tabs AUS' ('Reset' stellt alles wieder her).",
+    rm_3:"Entkoppelte Materialien: Balken, Dielen, Türen, Wandstein, Turmstein, Steinboden, Monolith & Dächer haben getrennte Materialien — inkl. halber & schmaler 4m-Wände (2×4m & 1×4m).",
+    rm_4:"⚡ 1-Klick Mesh-Bake (Performance): Klicke unten neben '💾 Prefab' auf '⚡ Mesh-Bake', um ein fertiges Gebäude zerstörungsfrei nach Material in 1 kombiniertes Mesh + Prefab zu backen (reduziert Draw Calls drastisch; Original-Container bleibt 100 % unverändert!).",
+    rm_5:"Alle Menü- & Library-Einstellungen werden dauerhaft im GridBuildingLibraryAsset gespeichert.",
+    ex_h:"8. 1-Klick-Export für den Unity Asset Store",
+    ex_p:"Prüft automatisch auf 0 externe Abhängigkeiten (IP-Audit) und exportiert das saubere BLV_Building_Tool.unitypackage:",
+    ai_h:"9. KI-Hinweis, Lizenz & Haftungsausschluss (Disclaimer)",
+    ai_box:"<strong>KI-Transparenzhinweis:</strong> Das BLV Building Tool (C#-Editor-Skripte, prozedural erzeugte 3D-Beispiel-Meshes & handgezeichnete Beispiel-Texturen) wurde von BlankLordVader (BLV) mithilfe von KI-Werkzeugen (Generative AI) erstellt und manuell geprüft, UV-optimiert und in Unity 6 getestet. 0 urheberrechtlich geschützte Fremd-Assets enthalten.",
+    disc_box:"<strong>Disclaimer & Lizenz:</strong> Bereitstellung 'wie besehen' (as-is) gemäß Unity Asset Store Standard EULA. Vor größeren Szenen-Umbauten wird ein Projekt-Backup empfohlen. 'Unity' ist eine Marke von Unity Technologies; BLV Building Tool ist ein unabhängiges Produkt von BlankLordVader (BLV)."
+  },
+  en: {
+    subtitle: "Modular Scene-View Grid Builder & Stylized Fantasy Starter Kit by BlankLordVader (BLV) • Unity 6 (URP)",
+    nav_gal:"Showcase", nav_kit:"Starter Kit", nav_qs:"1. Quick Start", nav_menu:"2. Build Modes", nav_snap:"3. Snapping & Auto", nav_keys:"4. Shortcuts", nav_cust:"5. Custom Assets", nav_fac:"6. Factions & Shaders", nav_rem:"7. Menu & Mesh Bake", nav_exp:"8. Export", nav_ai:"9. AI & Disclaimer",
+    gal_h:"Showcase Gallery (100% Built with Included Starter Kit)",
+    gal_p:"All 7 buildings below were assembled strictly from the included starter kit pieces in Demo/AssetStore_Showcase.unity (1920×1080 URP renders).",
+    s1:"Hero Overview of all 7 Demo Buildings in Demo/AssetStore_Showcase.unity",
+    s2:"2-Story Half-Timber Village House with 3D Clay Roof, Leaded Glass Windows & Wall Torches",
+    s3:"Seamless 45° Round Towers + Pure Stone Gatehouse with Battlements & Stone-Beam Gate",
+    s4:"Wooden Outpost Cabin with Slate Pyramid Roof, Fence & Hand-Painted Plank Stairs",
+    s5:"Mini Citadel: 2-Story Pure-Stone Keep with Open Battlement Terrace & Twin 3-Story Round Towers",
+    s6:"Massive Clean-Stone Keep (Beamless Masonry) with Classic Arch Gate, Torches & Battlements",
+    s7:"Stone & Wood Castle with Timber-Beam Gate, Battlements & Attached Wood-Trim Round Tower",
+    kit_h:"Included Starter Kit Contents (8 Categories, 220+ MeshCollider Prefabs)",
+    kit_p:"Every included prefab ships with an exact MeshCollider, hand-painted textures, decoupled materials, and crisp 3D studio previews inside the editor:",
+    k1_t:"Half-Timber (Timber)", k1_p:"2m/4m/2×4m/1×4m walls, cross-braced wall, leaded glass wood windows, door wall, half header, gables, plank stairs, floors (incl. 1×1, 1×2, 1×4 & 45° triangles), bay window & dormer.",
+    k2_t:"Stone (Wood-Trim, Pure Stone & Clean Masonry)", k2_p:"Stone walls with wood beams, Pure-Stone walls (monolith trim), beamless clean-stone masonry walls, iron-frame windows, foundations, solid stone floors & fillers, stairs, pillars, battlements, arcades, bridge arches & stone bay window.",
+    k3_t:"Sandstone (Complete 36-Piece Set)", k3_p:"Sandstone walls (framed & beamless), windows, foundations, floors & 45° triangles, stairs, pillars, battlements, arcades, bridge arch, bay window, sandstone gate & complete 45° sandstone round towers.",
+    k4_t:"Wood", k4_p:"Wood walls (2m/4m/2×4m/1×4m), wood windows, door wall, half header, wood floors & fillers/triangles, oak beams, wood pillars, porch posts, railings, village fence, broken fence, palisade & fence gate.",
+    k5_t:"Clay & Slate Roofs (3D Shingles)", k5_p:"Complete 2m & 4m sets for both styles: slope, outer/inner corner, flat roof, pyramid, ridge & half-hip in terracotta clay and dark slate.",
+    k6_t:"Round Towers 45° & Details", k6_p:"Seamless 45°/90° round towers in wood-trim & pure-stone variants (wall, window, door, battlement, floor, roof) + 360° cone roofs (clay & slate), village/fortress doors, arch door, 4m castle gate (classic, stone-beam & wood-beam) & wall torch.",
+    qs_h:"1. Quick Start & Building Container",
+    qs_p:"BLV Building Tool loads automatically when your Unity project opens. Manual menu:",
+    qs_1:"Create & Link a Building Container (Important!): Click 'New Container' at the bottom (or drag an existing building root GameObject from the Hierarchy into 'Build Container'). All placed pieces are grouped cleanly inside it — Magnet Snapping, Auto-Battlements, Auto-Roof & Prefab Export use this linked container.",
+    qs_2:"Ensure '● Build ON' is enabled and switch your UI language anytime in the top-right (DE/EN/FR/ES/PT).",
+    qs_3:"Pick a category tab (or your own ★ custom tabs) and click a 3D preview card.",
+    qs_4:"Build directly in the Scene View with live green ghost preview, smart snapping & full Ctrl+Z Undo.",
+    qs_5:"Click 'Save as Prefab' to export your finished building to Assets/Saved_GridBuildings/.",
+    m_h:"2. The 5 Building Modes",
+    m1_t:"Single Place", m1_p:"Left-click places one part at the green ghost — with snapping aligned to walls, floors or foundations.",
+    m2_t:"Drag Wall Line (45° & 90°)", m2_p:"Click & drag to pull straight or 45° diagonal walls, fences or battlements in a single Undo step (supports custom assets too!).",
+    m3_t:"Drag Area Fill", m3_p:"Drag a rectangle to fill floors & foundations. Includes 1×1, 1×2, 1×4 fillers, 45° triangles & custom floor prefabs.",
+    m4_t:"1-Click Swap", m4_p:"Click any existing wall to replace it in-place (exact position & rotation) with the selected part (supports custom assets!).",
+    m5_t:"Select & Inspect (Ghost OFF)", m5_p:"Hides the green ghost and prevents accidental placement. Standard Unity selection & Move/Rotate gizmos stay active + crisp hover outline for Right-Click menu & Eyedropper!",
+    sn_h:"3. Smart Snapping & 1-Click Automation",
+    sn1_t:"Walls, Corners & Towers", sn1_p:"Snaps magnetically to 90°/45° wall ends and round tower centers (yellow ring). Optional '◿ 45°-Eck' seals diagonal corners with a pillar.",
+    sn2_t:"Wall & Floor Surface Snap", sn2_p:"Wall items (torches, WallSurface) align flush outward on walls; Floor props (FloorSurface) snap cleanly onto floors, foundations, upper stories & terrain.",
+    sn3_t:"Auto-Battlements, Roof & Towers", sn3_p:"With 'Target: Selection', '+ Auto-Battlements' and '+ Auto-Roof' (dual-sided gable roof + ridge + gables, or 360° tower cone roof) affect only selected walls.",
+    hk_h:"4. Keyboard Shortcuts & Mode Toggle (Building vs. Unity)",
+    hk_note:"Use '⌨ Keys: Building ↔ Unity' to switch between Building Editor hotkeys and standard Unity tools (W/E/R/Q). Right-mouse flythrough camera is never blocked.",
+    hk_th1:"Key", hk_th2:"Action (when Building Hotkeys active)",
+    hk_1:"Place piece / Drag line or area / Swap wall",
+    hk_2:"Delete piece under cursor (Undo-safe)",
+    hk_3:"Move build height live ±0.5m (green ghost stays visible!)",
+    hk_4:"Rotate 90° (or 45° on round towers)",
+    hk_5:"Rotate -45° / +45°",
+    hk_6:"Switch mode: Single / Wall / Area / Swap / Select",
+    hk_7:"Toggle Magnet Snapping ON/OFF | Pause/Resume Building",
+    hk_8:"Change floor height ±4.0m",
+    hk_9:"Eyedropper: Pick piece under cursor (with rotation & floor height) as active brush",
+    hk_10:"Object Context Menu: Replace With (all categories), Eyedropper, Faction, Rotate, Duplicate (+4m), Open Inspector, Delete",
+    cu_h:"5. Adding Custom Categories & Assets (Drag & Drop)",
+    cu_p:"Use BLV Building Tool with any of your own 3D assets (tables, chairs, trees, dungeons, sci-fi) — zero coding required:",
+    cu_1:"Expand '★ Custom Categories & Assets (Drag & Drop)' inside the editor window.",
+    cu_2:"Enter a category name (e.g. 'Tables'), choose snap mode (FloorSurface, WallSurface or GridOnly), and click '+ Category'.",
+    cu_3:"Drag & Drop any Prefabs or FBX models from the Project window into the drop zone — instant 3D preview cards!",
+    cu_4:"Custom tabs are fully editable (rename tabs, reorder ◀/▶, rename/sort parts via '✎ Edit Names') and work in all 4 modes (Single, Wall, Area, Swap) plus Live Search (🔍) & Variation Brush (🎲).",
+    cu_5:"Saved persistently in 'GridBuildingLibraryAsset' (Create → BLV Building Tool → Custom Asset Library for unlimited libraries).",
+    fa_h:"6. Dynamic Factions, Custom Tints & Custom Shaders",
+    fa_p:"Use '🎨 Faction & Tinting' to style pieces non-destructively (6 demo presets included):",
+    fa_1:"Non-Destructive: ApplyFactionTint() creates dedicated material clones under Materials/Factions/<Mat>_<Faction>.mat — originals are never modified.",
+    fa_2:"Accent Protection: Forged iron (Iron), glass (Glass), flames (Flame) & crystals (Rune) are skipped automatically.",
+    fa_3:"No-Code Editor (✎): Click '✎' in the Faction panel to rename factions, pick custom tint colors, drop your own custom Material/Shader Graph directly, or add unlimited factions via '+ Add Faction'.",
+    fa_4:"Reset Demos: Restores the 6 built-in demo factions (Neutral, Blue, Elf, Red, Dark, Orc) anytime.",
+    rm_h:"7. Customize Menu, Hide Parts & 1-Click Mesh Bake",
+    rm_1:"Hide optional UI modules (⚙ top-right): Toggle Build Modes, Generators, Auto-Battlements, Auto-Roof, Tower Helpers, 45° Corner, Factions, Variation Brush or Container Footer individually.",
+    rm_2:"Hide default parts or all default tabs: Use '✎ Edit Default Parts' (× per card) or 'Default Tabs OFF' ('Reset' restores defaults).",
+    rm_3:"Decoupled Materials: Beams, planks, doors, wall stone, tower stone, floor stone, monolith & roofs use independent materials — including half/narrow 4m walls (2×4m & 1×4m).",
+    rm_4:"⚡ 1-Click Mesh Bake (Performance): Click '⚡ Bake Mesh' next to '💾 Prefab' to combine a finished building by material into 1 optimized mesh + prefab (dramatically reduces draw calls; original container stays 100% untouched!).",
+    rm_5:"All menu visibility & library settings persist automatically in GridBuildingLibraryAsset.",
+    ex_h:"8. 1-Click Clean Asset Store Export",
+    ex_p:"Automatically audits for 0 external dependencies and exports a clean BLV_Building_Tool.unitypackage:",
+    ai_h:"9. AI Disclosure, License & Disclaimer",
+    ai_box:"<strong>AI-Assisted Content Disclosure:</strong> BLV Building Tool (C# editor scripts, procedurally sculpted 3D starter meshes & hand-painted example textures) was created by BlankLordVader (BLV) with the assistance of generative AI tools, and was manually reviewed, UV-refined, curated, and tested in Unity 6 (URP). Zero third-party copyrighted assets included.",
+    disc_box:"<strong>Disclaimer & License:</strong> Provided 'as-is' under the Unity Asset Store Standard EULA. Always keep a project backup (e.g. Git) before major scene edits. 'Unity' is a trademark of Unity Technologies; BLV Building Tool is an independent product by BlankLordVader (BLV)."
+  },
+  fr: {
+    subtitle: "Éditeur de construction modulaire sur grille & Kit Fantasy par BlankLordVader (BLV) • Unity 6 (URP)",
+    nav_gal:"Galerie", nav_kit:"Starter Kit", nav_qs:"1. Démarrage", nav_menu:"2. Modes", nav_snap:"3. Snapping & Auto", nav_keys:"4. Raccourcis", nav_cust:"5. Vos Assets", nav_fac:"6. Factions & Shaders", nav_rem:"7. Menu & Fusion", nav_exp:"8. Export", nav_ai:"9. IA & Licence",
+    gal_h:"Galerie Showcase (100 % construit avec le Kit inclus)",
+    gal_p:"Les 7 bâtiments ci-dessous ont été assemblés uniquement avec les pièces incluses dans Demo/AssetStore_Showcase.unity (1920×1080 URP).",
+    s1:"Vue d'ensemble des 7 bâtiments de démonstration dans Demo/AssetStore_Showcase.unity",
+    s2:"Maison à colombages à 2 étages avec toit en tuiles 3D, vitraux et torches murales",
+    s3:"Tours rondes 45° sans couture + Corps de garde en pierre avec créneaux",
+    s4:"Avant-poste en bois avec toit pyramidal en ardoise, clôture et escalier en planches",
+    s5:"Mini-Citadelle : Donjon en pierre 2 étages avec terrasse à créneaux et tours jumelles",
+    s6:"Donjon massif en pierre brute (sans poutres) avec porte cintrée, torches et créneaux",
+    s7:"Château pierre & bois avec porte à linteau bois, créneaux et tour ronde assortie",
+    kit_h:"Contenu du Starter Kit inclus (8 catégories, 220+ Prefabs avec MeshCollider)",
+    kit_p:"Chaque pièce inclut un MeshCollider exact, des textures peintes à la main, des matériaux séparés et une prévisualisation 3D studio :",
+    k1_t:"Colombage", k1_p:"Murs 2m/4m/2×4m/1×4m, colombage en X, fenêtres bois vitrées, porte, demi-mur, pignons, escaliers, sols (1×1, 1×2, 1×4 & triangles 45°), oriel & lucarne.",
+    k2_t:"Pierre (Bois, Pierre Pure & Pierre Brute)", k2_p:"Murs pierre+bois, pierre pure (cadre monolithe), pierre brute sans poutres, fenêtres fer, fondations, sols pierre, escaliers, piliers, créneaux, arcades, ponts & oriel.",
+    k3_t:"Grès (Set complet de 36 pièces)", k3_p:"Murs en grès (avec cadre & pur), fenêtres, fondations, sols & triangles 45°, escaliers, piliers, créneaux, arcades, pont, oriel, portail & tours rondes 45° en grès.",
+    k4_t:"Bois", k4_p:"Murs bois (2m/4m/2×4m/1×4m), fenêtres, sols & triangles, poutres chêne, piliers, balustrades, clôtures, palissade & portillon.",
+    k5_t:"Toits Tuile & Ardoise (Bardeaux 3D)", k5_p:"Sets complets 2m & 4m dans les deux styles : pente, angles extérieur/intérieur, toit plat, pyramide, faîtage & demi-croupe.",
+    k6_t:"Tours 45° & Détails", k6_p:"Tours rondes 45°/90° (bois & pierre pure) + toits coniques 360° (tuiles & ardoise), portes bois, porte cintrée, grand portail 4m (classique, pierre & bois) & torche murale.",
+    qs_h:"1. Démarrage rapide & Conteneur de bâtiment",
+    qs_p:"BLV Building Tool se charge automatiquement à l'ouverture de Unity. Menu manuel :",
+    qs_1:"Créer et lier un conteneur (Important !) : Cliquez sur 'Nouveau conteneur' en bas (ou glissez un GameObject existant dans 'Conteneur'). Toutes les pièces placées y sont regroupées pour le snapping, les créneaux/toits auto et l'export Prefab.",
+    qs_2:"Vérifiez que '● Actif' est enclenché et choisissez votre langue en haut à droite (DE/EN/FR/ES/PT).",
+    qs_3:"Choisissez un onglet de style (ou vos onglets perso ★) et cliquez sur une vignette 3D.",
+    qs_4:"Construisez dans la Scene View avec aperçu fantôme vert, snapping intelligent et Annuler (Ctrl+Z).",
+    qs_5:"Cliquez sur 'Enregistrer Prefab' pour sauvegarder votre bâtiment dans Assets/Saved_GridBuildings/.",
+    m_h:"2. Les 5 modes de construction",
+    m1_t:"Placement unique", m1_p:"Clic gauche place une pièce sur l'aperçu vert avec alignement automatique sur murs, sols ou fondations.",
+    m2_t:"Tirer un mur (45° & 90°)", m2_p:"Cliquer-glisser pour tracer un mur droit ou diagonal à 45°, une clôture ou vos propres assets.",
+    m3_t:"Remplir une zone", m3_p:"Tracez un rectangle pour poser sols, fondations ou vos propres dalles. Inclut 1×1, 1×2, 1×4 et triangles 45°.",
+    m4_t:"Échanger en 1 clic", m4_p:"Cliquez sur un mur existant pour le remplacer sur place par n'importe quelle pièce (ou asset perso).",
+    m5_t:"Sélectionner (Aperçu OFF)", m5_p:"Masque l'aperçu vert et empêche tout placement accidentel. Sélection Unity normale + contour de survol bleu pour le menu clic droit & la pipette !",
+    sn_h:"3. Snapping intelligent & Automatisation 1 clic",
+    sn1_t:"Murs, angles & tours", sn1_p:"Aimantation automatique sur les extrémités 90°/45° et centres de tours rondes (anneau jaune).",
+    sn2_t:"Snapping mur & sol", sn2_p:"Les éléments muraux (WallSurface) se collent face vers l'extérieur ; les meubles (FloorSurface) s'aimantent sur sols, fondations et terrain.",
+    sn3_t:"Créneaux, Toits & Tours auto", sn3_p:"Avec 'Cible: Sélection', '+ Créneaux auto' et '+ Toit auto' (toit à pignon complet ou toit conique 360°) n'affectent que votre sélection.",
+    hk_h:"4. Raccourcis clavier (Building vs. Unity)",
+    hk_note:"Basculez entre '⌨ Touches: Build' et '⌨ Touches: Unity' à tout moment. Le vol caméra clic droit n'est jamais bloqué.",
+    hk_th1:"Touche", hk_th2:"Action (Raccourcis Build actifs)",
+    hk_1:"Placer / Tirer ligne ou zone / Échanger mur",
+    hk_2:"Supprimer la pièce sous le curseur (Annulable)",
+    hk_3:"Déplacer la hauteur ±0,5 m en direct (l'aperçu vert reste visible)",
+    hk_4:"Pivoter de 90° (ou 45° pour les tours)",
+    hk_5:"Pivoter de -45° / +45°",
+    hk_6:"Changer de mode : Unique / Mur / Zone / Échanger / Sélect.",
+    hk_7:"Snapping ON/OFF | Pause/Reprise construction",
+    hk_8:"Changer d'étage ±4,0 m",
+    hk_9:"Pipette : sélectionner la pièce sous le curseur (rotation & étage inclus)",
+    hk_10:"Menu contextuel : Remplacer par (toutes catégories), Pipette, Faction, Rotation, Dupliquer (+4m), Inspector, Supprimer",
+    cu_h:"5. Ajouter vos propres catégories & assets (Glisser-Déposer)",
+    cu_p:"Utilisez l'outil avec n'importe quel asset 3D (tables, chaises, arbres, donjons, sci-fi) sans coder :",
+    cu_1:"Dépliez '★ Catégories & Assets perso (Glisser-Déposer)'.",
+    cu_2:"Saisissez un nom (ex. 'Tables'), choisissez le snapping (FloorSurface, WallSurface, GridOnly) et cliquez '+ Catégorie'.",
+    cu_3:"Glissez vos Prefabs ou FBX dans la zone dédiée — miniatures 3D instantanées !",
+    cu_4:"Onglets perso entièrement éditables (renommer, réordonner ◀/▶, '✎ Éditer noms') et compatibles avec les 4 modes, la recherche (🔍) et le pinceau Variation (🎲).",
+    cu_5:"Sauvegardé dans 'GridBuildingLibraryAsset' (Create → BLV Building Tool → Custom Asset Library).",
+    fa_h:"6. Factions dynamiques, teintes & Shaders URP",
+    fa_p:"Appliquez un style de faction sans altérer les matériaux d'origine (6 démos incluses) :",
+    fa_1:"Non destructif : ApplyFactionTint() crée des clones dans Materials/Factions/<Mat>_<Faction>.mat.",
+    fa_2:"Protection des détails : fer forgé, verre, flammes et cristaux sont préservés.",
+    fa_3:"Sans code (✎) : renommez vos factions, choisissez la couleur, glissez un Shader/Matériau perso ou ajoutez '+ Nouvelle faction'.",
+    fa_4:"Réinit. démos : restaure les 6 factions par défaut à tout moment.",
+    rm_h:"7. Personnaliser le menu, masquer & Fusion Mesh",
+    rm_1:"Masquer des modules (⚙ en haut à droite) : masquez au choix Modes, Générateurs, Créneaux, Toit, Tours, Factions ou Variation.",
+    rm_2:"Masquer des pièces ou onglets par défaut : utilisez '✎ Éditer pièces défaut' ou 'Onglets défaut OFF'.",
+    rm_3:"Matériaux séparés & murs étroits 2×4m / 1×4m inclus.",
+    rm_4:"⚡ Fusion Mesh (Performance) : combine un bâtiment par matériau en 1 seul mesh + Prefab (l'original reste intact !).",
+    rm_5:"Tous les réglages sont sauvegardés dans GridBuildingLibraryAsset.",
+    ex_h:"8. Export 1 clic pour l'Unity Asset Store",
+    ex_p:"Vérifie automatiquement 0 dépendance externe et exporte BLV_Building_Tool.unitypackage :",
+    ai_h:"9. Mention IA, Licence & Clause de non-responsabilité",
+    ai_box:"<strong>Transparence IA :</strong> BLV Building Tool (scripts C#, maillages 3D d'exemple et textures peintes à la main) a été créé par BlankLordVader (BLV) avec l'assistance d'outils d'IA générative, puis vérifié, optimisé et testé manuellement sous Unity 6 (URP). Aucun contenu tiers protégé inclus.",
+    disc_box:"<strong>Clause de non-responsabilité :</strong> Fourni « en l'état » selon l'EULA standard de l'Unity Asset Store. Pensez à sauvegarder votre projet avant toute modification majeure. « Unity » est une marque de Unity Technologies."
+  },
+  es: {
+    subtitle: "Editor modular de construcción en cuadrícula y Kit Fantasy por BlankLordVader (BLV) • Unity 6 (URP)",
+    nav_gal:"Galería", nav_kit:"Starter Kit", nav_qs:"1. Inicio", nav_menu:"2. Modos", nav_snap:"3. Snapping y Auto", nav_keys:"4. Atajos", nav_cust:"5. Tus Assets", nav_fac:"6. Facciones y Shaders", nav_rem:"7. Menú y Mesh", nav_exp:"8. Exportar", nav_ai:"9. IA y Aviso Legal",
+    gal_h:"Galería Showcase (100 % construido con el Starter Kit)",
+    gal_p:"Los 7 edificios se construyeron únicamente con las piezas incluidas en Demo/AssetStore_Showcase.unity (1920×1080 URP).",
+    s1:"Vista general de los 7 edificios de demostración en Demo/AssetStore_Showcase.unity",
+    s2:"Casa de 2 pisos con tejado 3D de tejas, ventanas emplomadas y antorchas de pared",
+    s3:"Torres redondas de 45° sin costuras + Puerta de fortaleza con almenas",
+    s4:"Puesto de madera con techo piramidal de pizarra, valla y escalera de tablones",
+    s5:"Mini Ciudadela: Torreón de piedra de 2 pisos con terraza de almenas y torres gemelas",
+    s6:"Fortaleza maciza de piedra limpia (sin vigas) con portón arqueado, antorchas y almenas",
+    s7:"Castillo piedra y madera con portón de roble, almenas y torre redonda a juego",
+    kit_h:"Contenido del Starter Kit incluido (8 categorías, 220+ Prefabs con MeshCollider)",
+    kit_p:"Cada pieza incluye MeshCollider exacto, texturas pintadas a mano, materiales separados y vista previa 3D de estudio:",
+    k1_t:"Entramado", k1_p:"Muros 2m/4m/2×4m/1×4m, entramado en X, ventanas de madera con vidrio, puerta, medio muro, hastiales, escaleras, suelos (1×1, 1×2, 1×4 y triángulos 45°), mirador y buhardilla.",
+    k2_t:"Piedra (Madera, Piedra Pura y Limpia)", k2_p:"Muros piedra+madera, piedra pura (marco monolito), piedra limpia sin vigas, ventanas de hierro, cimientos, suelos, escaleras, pilares, almenas, arcadas, puentes y mirador.",
+    k3_t:"Arenisca (Set completo de 36 piezas)", k3_p:"Muros de arenisca (con marco y puros), ventanas, cimientos, suelos y triángulos 45°, escaleras, pilares, almenas, arcadas, puente, mirador, portón y torres redondas 45°.",
+    k4_t:"Madera", k4_p:"Muros de madera (2m/4m/2×4m/1×4m), ventanas, suelos y triángulos, vigas de roble, pilares, barandillas, vallas, empalizada y portón.",
+    k5_t:"Techos Teja y Pizarra (Tejas 3D)", k5_p:"Sets completos de 2m y 4m en ambos estilos: faldón, esquinas exterior/interior, plano, pirámide, cumbrera y media limatesa.",
+    k6_t:"Torres 45° y Detalles", k6_p:"Torres redondas 45°/90° (madera y piedra pura) + techos cónicos 360° (teja y pizarra), puertas de madera, arco, portón 4m (clásico, piedra y madera) y antorcha de pared.",
+    qs_h:"1. Inicio rápido y Contenedor de construcción",
+    qs_p:"BLV Building Tool se carga automáticamente al abrir Unity. Menú manual:",
+    qs_1:"Crear y vincular un Contenedor (¡Importante!): Haz clic en 'Nuevo contenedor' abajo (o arrastra un GameObject existente al campo 'Contenedor'). Todas las piezas se agrupan dentro para snapping, almenas/techos automáticos y exportación a Prefab.",
+    qs_2:"Activa '● Activo' y elige tu idioma arriba a la derecha (DE/EN/FR/ES/PT).",
+    qs_3:"Selecciona una pestaña (o tus pestañas propias ★) y haz clic en una tarjeta 3D.",
+    qs_4:"Construye en la Scene View con vista previa verde, snapping inteligente y Deshacer (Ctrl+Z).",
+    qs_5:"Pulsa 'Guardar Prefab' para exportar tu edificio a Assets/Saved_GridBuildings/.",
+    m_h:"2. Los 5 modos de construcción",
+    m1_t:"Colocar uno", m1_p:"Clic izquierdo coloca una pieza en el fantasma verde con ajuste automático a muros, suelos o cimientos.",
+    m2_t:"Trazar muro (45° y 90°)", m2_p:"Arrastra para crear muros rectos o diagonales a 45°, vallas o tus propios assets.",
+    m3_t:"Rellenar área", m3_p:"Arrastra un rectángulo para suelos, cimientos o tus propias losas. Incluye 1×1, 1×2, 1×4 y triángulos 45°.",
+    m4_t:"Cambiar en 1 clic", m4_p:"Haz clic en cualquier muro para sustituirlo en su sitio exacto por otra pieza o asset propio.",
+    m5_t:"Seleccionar (Fantasma OFF)", m5_p:"Oculta el fantasma verde y evita colocar por accidente. Selección normal de Unity + resaltado azul para el menú clic derecho y cuentagotas.",
+    sn_h:"3. Snapping inteligente y Automatización",
+    sn1_t:"Muros, esquinas y torres", sn1_p:"Ajuste magnético a extremos de 90°/45° y centros de torres redondas (aro amarillo).",
+    sn2_t:"Snapping de pared y suelo", sn2_p:"Objetos de pared (WallSurface) se pegan hacia fuera; muebles (FloorSurface) se ajustan a suelos, cimientos y terreno.",
+    sn3_t:"Almenas, Techos y Torres auto", sn3_p:"Con 'Destino: Selección', '+ Almenas auto' y '+ Techo auto' (tejado a dos aguas con hastiales o techo cónico 360°) solo afectan a tu selección.",
+    hk_h:"4. Atajos de teclado (Build vs. Unity)",
+    hk_note:"Cambia entre '⌨ Teclas: Build' y '⌨ Teclas: Unity' cuando quieras. La cámara con clic derecho nunca se bloquea.",
+    hk_th1:"Tecla", hk_th2:"Acción (Atajos Build activos)",
+    hk_1:"Colocar / Arrastrar línea o área / Cambiar muro",
+    hk_2:"Borrar pieza bajo el cursor (con Deshacer)",
+    hk_3:"Mover altura ±0,5 m en vivo (el fantasma verde permanece visible)",
+    hk_4:"Rotar 90° (o 45° en torres)",
+    hk_5:"Rotar -45° / +45°",
+    hk_6:"Cambiar modo: Uno / Muro / Área / Cambiar / Selec.",
+    hk_7:"Snapping ON/OFF | Pausar/Reanudar",
+    hk_8:"Cambiar piso ±4,0 m",
+    hk_9:"Cuentagotas: tomar la pieza bajo el cursor (con rotación y altura) como pincel activo",
+    hk_10:"Menú contextual: Reemplazar por (todas categorías), Cuentagotas, Facción, Rotar, Duplicar (+4m), Inspector, Borrar",
+    cu_h:"5. Añadir categorías y assets propios (Arrastrar y soltar)",
+    cu_p:"Usa la herramienta con tus propios modelos 3D (mesas, sillas, árboles, mazmorras) sin programar:",
+    cu_1:"Despliega '★ Categorías y Assets propios (Arrastrar)'.",
+    cu_2:"Escribe un nombre (ej. 'Mesas'), elige el snapping (FloorSurface, WallSurface o GridOnly) y pulsa '+ Categoría'.",
+    cu_3:"Arrastra Prefabs o FBX a la zona de soltado — ¡miniaturas 3D al instante!",
+    cu_4:"Pestañas propias editables (renombrar, reordenar ◀/▶, '✎ Editar nombres') compatibles con los 4 modos, búsqueda (🔍) y pincel Variación (🎲).",
+    cu_5:"Guardado en 'GridBuildingLibraryAsset' (Create → BLV Building Tool → Custom Asset Library).",
+    fa_h:"6. Facciones dinámicas, tintes y Shaders personalizados",
+    fa_p:"Aplica estilos de facción sin modificar tus materiales originales (6 demos incluidas):",
+    fa_1:"No destructivo: ApplyFactionTint() crea clones en Materials/Factions/<Mat>_<Facción>.mat.",
+    fa_2:"Protección de detalles: hierro forjado, cristal, llamas y runas se mantienen intactos.",
+    fa_3:"Sin código (✎): renombra facciones, ajusta colores, arrastra tu propio Material/Shader Graph o añade '+ Nueva facción'.",
+    fa_4:"Restablecer: recupera las 6 facciones demo en cualquier momento.",
+    rm_h:"7. Personalizar menú, ocultar piezas y Combinar Mesh",
+    rm_1:"Ocultar módulos (⚙ arriba derecha): oculta Modos, Generadores, Almenas, Techo, Torres, Facciones o Variación.",
+    rm_2:"Ocultar piezas o pestañas base: usa '✎ Editar piezas base' o 'Pestañas base OFF'.",
+    rm_3:"Materiales independientes y muros estrechos 2×4m / 1×4m incluidos.",
+    rm_4:"⚡ Combinar Mesh (Rendimiento): fusiona un edificio por material en 1 mesh optimizado + Prefab (¡el original queda intacto!).",
+    rm_5:"Todos los ajustes se guardan en GridBuildingLibraryAsset.",
+    ex_h:"8. Exportación 1 clic para Unity Asset Store",
+    ex_p:"Audita automáticamente 0 dependencias externas y genera BLV_Building_Tool.unitypackage:",
+    ai_h:"9. Aviso de IA, Licencia y Descargo de responsabilidad",
+    ai_box:"<strong>Transparencia sobre IA:</strong> BLV Building Tool (scripts C#, mallas 3D de ejemplo y texturas pintadas a mano) fue creado por BlankLordVader (BLV) con ayuda de herramientas de IA generativa y revisado, optimizado y probado manualmente en Unity 6 (URP). Sin assets de terceros con derechos de autor.",
+    disc_box:"<strong>Descargo y Licencia:</strong> Se proporciona 'tal cual' (as-is) bajo el EULA estándar de Unity Asset Store. Se recomienda hacer copia de seguridad antes de cambios importantes. 'Unity' es marca registrada de Unity Technologies."
+  },
+  pt: {
+    subtitle: "Editor Modular em Grade na Scene View e Starter Kit Fantasy por BlankLordVader (BLV) • Unity 6 (URP)",
+    nav_gal:"Galeria", nav_kit:"Starter Kit", nav_qs:"1. Início", nav_menu:"2. Modos", nav_snap:"3. Snapping e Auto", nav_keys:"4. Atalhos", nav_cust:"5. Seus Assets", nav_fac:"6. Facções e Shaders", nav_rem:"7. Menu e Mesh", nav_exp:"8. Exportar", nav_ai:"9. IA e Aviso",
+    gal_h:"Galeria Showcase (100% construído com o Starter Kit)",
+    gal_p:"Todos os 7 edifícios foram montados exclusivamente com as peças incluídas em Demo/AssetStore_Showcase.unity (1920×1080 URP).",
+    s1:"Visão geral dos 7 edifícios de demonstração em Demo/AssetStore_Showcase.unity",
+    s2:"Casa de 2 andares com telhado 3D de telhas, vitrais e tochas de parede",
+    s3:"Torres redondas 45° sem emendas + Portão de fortaleza com ameias",
+    s4:"Posto de madeira com telhado piramidal de ardósia, cerca e escada de tábuas",
+    s5:"Mini Cidadela: Torreão de pedra de 2 andares com terraço de ameias e torres gêmeas",
+    s6:"Fortaleza maciça de pedra limpa (sem vigas) com portão arqueado, tochas e ameias",
+    s7:"Castelo pedra e madeira com portão de carvalho, ameias e torre redonda combinando",
+    kit_h:"Conteúdo do Starter Kit incluído (8 categorias, 220+ Prefabs com MeshCollider)",
+    kit_p:"Cada peça inclui MeshCollider exato, texturas pintadas à mão, materiais independentes e prévia 3D de estúdio:",
+    k1_t:"Enxaimel", k1_p:"Paredes 2m/4m/2×4m/1×4m, enxaimel em X, janelas de madeira com vidro, porta, meia parede, empenas, escadas, pisos (1×1, 1×2, 1×4 e triângulos 45°), sacada e mansarda.",
+    k2_t:"Pedra (Madeira, Pedra Pura e Limpa)", k2_p:"Paredes pedra+madeira, pedra pura (moldura monolito), pedra limpa sem vigas, janelas de ferro, fundações, pisos, escadas, pilares, ameias, arcadas, pontes e sacada.",
+    k3_t:"Arenito (Conjunto completo de 36 peças)", k3_p:"Paredes de arenito (com moldura e puras), janelas, fundações, pisos e triângulos 45°, escadas, pilares, ameias, arcadas, ponte, sacada, portão e torres redondas 45°.",
+    k4_t:"Madeira", k4_p:"Paredes de madeira (2m/4m/2×4m/1×4m), janelas, pisos e triângulos, vigas de carvalho, pilares, corrimãos, cercas, paliçada e portão.",
+    k5_t:"Telhados Telha e Ardósia (Telhas 3D)", k5_p:"Conjuntos completos de 2m e 4m em ambos os estilos: água, cantos externo/interno, plano, pirâmide, cumeeira e meia-água.",
+    k6_t:"Torres 45° e Detalhes", k6_p:"Torres redondas 45°/90° (madeira e pedra pura) + telhados cônicos 360° (telha e ardósia), portas de madeira, arco, portão 4m (clássico, pedra e madeira) e tocha de parede.",
+    qs_h:"1. Início rápido e Contêiner de construção",
+    qs_p:"O BLV Building Tool carrega automaticamente ao abrir o Unity. Menu manual:",
+    qs_1:"Criar e vincular um Contêiner (Importante!): Clique em 'Novo contêiner' abaixo (ou arraste um GameObject existente para 'Contêiner'). Todas as peças ficam organizadas dentro dele para snapping, ameias/telhados automáticos e exportação de Prefab.",
+    qs_2:"Ative '● Ativo' e escolha seu idioma no canto superior direito (DE/EN/FR/ES/PT).",
+    qs_3:"Escolha uma aba de estilo (ou suas abas ★ próprias) e clique em um card 3D.",
+    qs_4:"Construa direto na Scene View com prévia verde, snapping inteligente e Desfazer (Ctrl+Z).",
+    qs_5:"Clique em 'Salvar Prefab' para salvar seu edifício em Assets/Saved_GridBuildings/.",
+    m_h:"2. Os 5 modos de construção",
+    m1_t:"Colocar único", m1_p:"Clique esquerdo coloca uma peça na prévia verde com alinhamento automático em paredes, pisos ou fundações.",
+    m2_t:"Puxar muro (45° e 90°)", m2_p:"Clique e arraste para criar muros retos ou diagonais de 45°, cercas ou seus próprios assets.",
+    m3_t:"Preencher área", m3_p:"Arraste um retângulo para pisos, fundações ou seus próprios blocos. Inclui 1×1, 1×2, 1×4 e triângulos 45°.",
+    m4_t:"Trocar em 1 clique", m4_p:"Clique em qualquer parede para substituí-la na mesma posição por outra peça ou asset próprio.",
+    m5_t:"Selecionar (Prévia OFF)", m5_p:"Oculta a prévia verde e evita colocar sem querer. Seleção padrão do Unity + destaque azul para menu botão direito e conta-gotas!",
+    sn_h:"3. Snapping inteligente e Automação 1 clique",
+    sn1_t:"Paredes, cantos e torres", sn1_p:"Encaixe magnético nas pontas de 90°/45° e centros de torres redondas (anel amarelo).",
+    sn2_t:"Snapping de parede e piso", sn2_p:"Itens de parede (WallSurface) alinham para fora; móveis (FloorSurface) encaixam em pisos, fundações e terreno.",
+    sn3_t:"Ameias, Telhados e Torres auto", sn3_p:"Com 'Alvo: Seleção', '+ Ameias auto' e '+ Telhado auto' (duas águas com empenas ou cônico 360°) afetam apenas sua seleção.",
+    hk_h:"4. Atalhos de teclado (Build vs. Unity)",
+    hk_note:"Alterne entre '⌨ Teclas: Build' e '⌨ Teclas: Unity' a qualquer momento. A câmera com botão direito nunca é bloqueada.",
+    hk_th1:"Tecla", hk_th2:"Ação (Atalhos Build ativos)",
+    hk_1:"Colocar / Arrastar linha ou área / Trocar parede",
+    hk_2:"Apagar peça sob o cursor (com Desfazer)",
+    hk_3:"Mover altura ±0,5 m ao vivo (prévia verde permanece visível)",
+    hk_4:"Girar 90° (ou 45° em torres)",
+    hk_5:"Girar -45° / +45°",
+    hk_6:"Alternar modo: Único / Muro / Área / Trocar / Selec.",
+    hk_7:"Snapping ON/OFF | Pausar/Retomar",
+    hk_8:"Mudar andar ±4,0 m",
+    hk_9:"Conta-gotas: capturar a peça sob o cursor (com rotação e altura) como pincel ativo",
+    hk_10:"Menu de contexto: Substituir por (todas categorias), Conta-gotas, Facção, Girar, Duplicar (+4m), Inspector, Excluir",
+    cu_h:"5. Adicionar categorias e assets próprios (Arrastar e soltar)",
+    cu_p:"Use a ferramenta com seus próprios modelos 3D (mesas, cadeiras, árvores, masmorras) sem programar:",
+    cu_1:"Expanda '★ Categorias e Assets próprios (Arrastar)'.",
+    cu_2:"Digite um nome (ex. 'Mesas'), escolha o snapping (FloorSurface, WallSurface ou GridOnly) e clique '+ Categoria'.",
+    cu_3:"Arraste Prefabs ou FBX para a área de soltura — miniaturas 3D imediatas!",
+    cu_4:"Abas próprias editáveis (renomear, reordenar ◀/▶, '✎ Editar nomes') compatíveis com os 4 modos, busca (🔍) e pincel Variação (🎲).",
+    cu_5:"Salvo em 'GridBuildingLibraryAsset' (Create → BLV Building Tool → Custom Asset Library).",
+    fa_h:"6. Facções dinâmicas, cores e Shaders personalizados",
+    fa_p:"Aplique estilos de facção sem alterar os materiais originais (6 demos incluídas):",
+    fa_1:"Não destrutivo: ApplyFactionTint() cria clones em Materials/Factions/<Mat>_<Facção>.mat.",
+    fa_2:"Proteção de detalhes: ferro forjado, vidro, chamas e runas são preservados.",
+    fa_3:"Sem código (✎): renomeie facções, escolha cores, arraste seu próprio Material/Shader Graph ou adicione '+ Nova facção'.",
+    fa_4:"Redefinir: restaura as 6 facções demo a qualquer momento.",
+    rm_h:"7. Personalizar menu, ocultar peças e Combinar Mesh",
+    rm_1:"Ocultar módulos (⚙ canto superior direito): oculte Modos, Geradores, Ameias, Telhado, Torres, Facções ou Variação.",
+    rm_2:"Ocultar peças ou abas padrão: use '✎ Editar peças base' ou 'Abas base OFF'.",
+    rm_3:"Materiais independentes e paredes estreitas 2×4m / 1×4m incluídas.",
+    rm_4:"⚡ Combinar Mesh (Performance): une um edifício por material em 1 mesh otimizado + Prefab (original intacto!).",
+    rm_5:"Todas as configurações são salvas em GridBuildingLibraryAsset.",
+    ex_h:"8. Exportação 1 clique para Unity Asset Store",
+    ex_p:"Audita automaticamente 0 dependências externas e gera BLV_Building_Tool.unitypackage:",
+    ai_h:"9. Aviso de IA, Licença e Isenção de responsabilidade",
+    ai_box:"<strong>Transparência sobre IA:</strong> BLV Building Tool (scripts C#, malhas 3D de exemplo e texturas pintadas à mão) foi criado por BlankLordVader (BLV) com auxílio de ferramentas de IA generativa e revisado, otimizado e testado manualmente no Unity 6 (URP). Nenhum asset de terceiros protegido incluído.",
+    disc_box:"<strong>Isenção e Licença:</strong> Fornecido 'como está' (as-is) sob a EULA padrão da Unity Asset Store. Mantenha sempre backup do projeto antes de alterações grandes. 'Unity' é marca registrada da Unity Technologies."
+  }
+};
+
+function setLang(lang) {
+  if (!I18N[lang]) lang = 'de';
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  ['de','en','fr','es','pt'].forEach(l => {
+    const b = document.getElementById('btn-' + l);
+    if (b) b.classList.toggle('active', l === lang);
+  });
+}
+
+const initHash = (location.hash || '').replace('#', '').toLowerCase();
+setLang(I18N[initHash] ? initHash : 'de');
+</script>
+</body>
+</html>
