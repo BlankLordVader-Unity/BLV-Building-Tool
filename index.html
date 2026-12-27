@@ -625,6 +625,7 @@ function setLang(lang) {
 const initHash = (location.hash || '').replace('#', '').toLowerCase();
 setLang(I18N[initHash] ? initHash : 'de');
 </script>
-</body>
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Preview" /></div><script>document.querySelectorAll('.shot-card img').forEach(img => img.addEventListener('click', () => { document.getElementById('lb-img').src = img.src; document.getElementById('lb').classList.add('open'); }));</script></body>
 </html>
+
 
